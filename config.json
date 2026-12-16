@@ -1,0 +1,1 @@
+{"seed":42,"local_llm":{"enabled":true,"base_url":"http://127.0.0.1:11435","model":"llama3.2:latest","timeout_s":30,"temperature":0}}
