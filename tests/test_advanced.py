@@ -1,0 +1,56 @@
+import duckdb
+import pandas as pd
+import pytest
+from fastapi.testclient import TestClient
+from insightos.advanced import ask_sql,compile_plan,load_frame
+from insightos.service import make_app
+
+@pytest.fixture
+def database(tmp_path):
+    path=tmp_path/'test.duckdb'
+    with duckdb.connect(str(path)) as c:
+        c.execute("CREATE TABLE source_data AS SELECT * FROM (VALUES (1, 'a'),(3,'a'),(5,'b'),(NULL,'b')) t(sales,region)")
+    return path
+
+@pytest.mark.parametrize('suffix',['json','jsonl','parquet'])
+def test_formats(tmp_path,suffix):
+    p=tmp_path/f'input.{suffix}'; df=pd.DataFrame({'sales':[1,3,5,7]})
+    if suffix=='parquet':
+        with duckdb.connect() as c:
+            c.register('frame',df); c.execute('COPY frame TO ? (FORMAT PARQUET)',[str(p)])
+    else: df.to_json(p,orient='records',lines=suffix=='jsonl')
+    assert load_frame(p,maximum=2).sales.tolist()==[1,3]
+
+def test_read_only_sql(database):
+    assert ask_sql(database,'How many rows?')['rows']==[(4,)]
+    assert ask_sql(database,'Average sales by region')['rows']==[('a',2.0),('b',5.0)]
+    assert ask_sql(database,'Missing sales')['rows']==[(1,)]
+    for q in ['how many rows; drop table source_data','total sales by region where cost=1','SELECT * FROM read_csv("/etc/passwd")']:
+        with pytest.raises(ValueError): ask_sql(database,q)
+    with pytest.raises(ValueError): compile_plan({'intent':'drop','column_id':'sales'},['sales'])
+    assert ask_sql(database,'How many rows?')['rows']==[(4,)]
+
+def test_api(database):
+    api=TestClient(make_app(database))
+    assert api.get('/health').json()=={'ready':True}
+    assert api.post('/query',json={'question':'What is the total sales?'}).json()['rows']==[[9]]
+    assert api.post('/query',json={'question':'DROP TABLE source_data'}).status_code==422
+
+def test_batch_pipeline(tmp_path):
+    from insightos.workflow import append_batch,lazy_profile
+    file=tmp_path/'source.csv'
+    pd.DataFrame({'sales':[1,None,3]}).to_csv(file,index=False)
+    assert lazy_profile(file)=={'rows':3,'sales_nulls':1}
+    path=tmp_path/'warehouse.duckdb'
+    assert append_batch(path,file)=={'appended':3,'duplicate_batch':False}
+    assert append_batch(path,file)=={'appended':0,'duplicate_batch':True}
+    assert ask_sql(path,'How many rows?')['rows']==[(3,)]
+
+def test_ml_stat_workflow():
+    import numpy as np
+    from insightos.workflow import select_model,statistical_insight,unsupervised
+    a=np.arange(100); f=pd.DataFrame({'a':a,'b':(a%11)*a,'value':2*a+5,'class':a%2})
+    assert sum(select_model(f.drop(columns='class'),'value','regression')['split_rows'])==100
+    assert len(select_model(f.drop(columns='value'),'class','classification')['test_permutation_importance'])==2
+    assert unsupervised(f)['components']==[100,2]
+    assert statistical_insight(f,'a','value')['statistic']==pytest.approx(1)

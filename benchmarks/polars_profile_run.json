@@ -1,0 +1,10 @@
+{
+  "rows": 1000000,
+  "row_id_nulls": 0,
+  "units_nulls": 0,
+  "sales_nulls": 90910,
+  "wall_seconds": 0.04036587400000258,
+  "peak_process_rss_mib": 228.83203125,
+  "parquet_bytes": 8788638,
+  "rss_scope": "whole benchmark process including synthetic Parquet generation"
+}

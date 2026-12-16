@@ -40,3 +40,11 @@ python -m pytest -q
 python benchmarks/benchmark_platform.py
 python benchmarks/evaluate_nlq.py
 ```
+
+## Advanced local metrics (separate from the original baseline)
+
+On a newly, independently authored 36-question NL-to-SQL test using 5,000 synthetic rows, the frozen parser and guarded SQL compiler scored **21/36** exact plans or correct refusals. **15/30** supported questions returned the correct plan and matched a direct pandas calculation. All **6/6** unsupported questions were refused. Every correctly planned supported question matched the pandas oracle. In-process FastAPI request median was **22.58 ms**; p95 was **26.23 ms** (includes opening read-only DuckDB and FastAPI serialization, excludes network). This tests the local rules-based SQL path, not an LLM or a production environment.
+
+The compiler accepts named fields and predefined aggregations only. The API does not accept unrestricted SQL or outside paths. DuckDB read-only mode, disabled external access/extension auto-loading and one-thread/512 MB engine settings provide additional controls. This is not a formal security audit; larger grouped outputs are capped and richer SQL syntax is deferred.
+
+Polars streamed row count and three null counts for **1,000,000 synthetic Parquet rows** in **40.37 ms**, excluding fixture generation. Peak RSS was **228.83 MiB** across the whole process, including DuckDB fixture generation. This is a bounded profile, not equivalent to the previous full CSV ingest-plus-persist benchmark. Final automated suite: **86 passed**. Reproduce with `PYTHONPATH=. POLARS_MAX_THREADS=1 python benchmarks/profile_streaming.py` and `PYTHONPATH=. python benchmarks/eval_sql.py`.

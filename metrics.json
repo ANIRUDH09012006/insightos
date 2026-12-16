@@ -28,5 +28,31 @@
     "scipy": "1.17.0",
     "sklearn": "1.8.0",
     "duckdb": "1.1.3"
+  },
+  "advanced_pass": {
+    "test_count": 86,
+    "nl2sql": {
+      "fixture_sha256": "ad8bd369badc3563df7df9c3ddc06bc8187bc596f84c9a86ebe8ccbf8c8fc646",
+      "parser_sha256": "dd3850703e2e48925c3da9703f01e6b154b8e23136a7f567b0bbfe03db08940c",
+      "questions": 36,
+      "exact_plans_or_correct_refusals": 21,
+      "supported_cases": 30,
+      "unsupported_cases": 6,
+      "correct_refusals": 6,
+      "supported_correct_results": 15,
+      "fixture_rows": 5000,
+      "in_process_api_latency_ms_median": 22.57514950000683,
+      "in_process_api_latency_ms_p95": 26.230225749994673
+    },
+    "polars_streaming": {
+      "rows": 1000000,
+      "row_id_nulls": 0,
+      "units_nulls": 0,
+      "sales_nulls": 90910,
+      "wall_seconds": 0.04036587400000258,
+      "peak_process_rss_mib": 228.83203125,
+      "parquet_bytes": 8788638,
+      "rss_scope": "whole benchmark process including synthetic Parquet generation"
+    }
   }
 }

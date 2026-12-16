@@ -1,0 +1,373 @@
+{
+  "fixture_sha256": "ad8bd369badc3563df7df9c3ddc06bc8187bc596f84c9a86ebe8ccbf8c8fc646",
+  "parser_sha256": "dd3850703e2e48925c3da9703f01e6b154b8e23136a7f567b0bbfe03db08940c",
+  "questions": 36,
+  "exact_plans_or_correct_refusals": 21,
+  "supported_cases": 30,
+  "unsupported_cases": 6,
+  "correct_refusals": 6,
+  "supported_correct_results": 15,
+  "fixture_rows": 5000,
+  "in_process_api_latency_ms_median": 22.57514950000683,
+  "in_process_api_latency_ms_p95": 26.230225749994673,
+  "details": [
+    {
+      "question": "How many observations did this table end up with?",
+      "expected": {
+        "intent": "count"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "What do the sales add up to overall?",
+      "expected": {
+        "intent": "sum",
+        "column_id": "sales"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "Report the total of the profit column.",
+      "expected": {
+        "intent": "sum",
+        "column_id": "profit"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "Find the average number of units per observation.",
+      "expected": {
+        "intent": "mean",
+        "column_id": "units"
+      },
+      "http_status": 422,
+      "exact_plan": false,
+      "result_parity": null
+    },
+    {
+      "question": "What is the arithmetic mean of the cost entries?",
+      "expected": {
+        "intent": "mean",
+        "column_id": "cost"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "Show the 50th percentile of sales.",
+      "expected": {
+        "intent": "median",
+        "column_id": "sales"
+      },
+      "http_status": 422,
+      "exact_plan": false,
+      "result_parity": null
+    },
+    {
+      "question": "Which value is the smallest in profit?",
+      "expected": {
+        "intent": "min",
+        "column_id": "profit"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "Give me the maximum value found in units.",
+      "expected": {
+        "intent": "max",
+        "column_id": "units"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "What is cost's standard deviation?",
+      "expected": {
+        "intent": "std",
+        "column_id": "cost"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "Report the sample variance of sales.",
+      "expected": {
+        "intent": "variance",
+        "column_id": "sales"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "Give the 25th percentile of units.",
+      "expected": {
+        "intent": "q1",
+        "column_id": "units"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "How high is the upper quartile for profit?",
+      "expected": {
+        "intent": "q3",
+        "column_id": "profit"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "Compute the distance between the 25th and 75th percentiles of sales.",
+      "expected": {
+        "intent": "iqr",
+        "column_id": "sales"
+      },
+      "http_status": 422,
+      "exact_plan": false,
+      "result_parity": null
+    },
+    {
+      "question": "How large is the gap between the highest and lowest cost?",
+      "expected": {
+        "intent": "range",
+        "column_id": "cost"
+      },
+      "http_status": 200,
+      "exact_plan": false,
+      "result_parity": false
+    },
+    {
+      "question": "Which region value appears most often?",
+      "expected": {
+        "intent": "mode",
+        "column_id": "region"
+      },
+      "http_status": 422,
+      "exact_plan": false,
+      "result_parity": null
+    },
+    {
+      "question": "How many profit entries are blank?",
+      "expected": {
+        "intent": "missing",
+        "column_id": "profit"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "Count all populated values in the sales field.",
+      "expected": {
+        "intent": "nonmissing",
+        "column_id": "sales"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "What percentage of units values are missing?",
+      "expected": {
+        "intent": "missing_rate",
+        "column_id": "units"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "What is the number of different categories?",
+      "expected": {
+        "intent": "distinct",
+        "column_id": "category"
+      },
+      "http_status": 422,
+      "exact_plan": false,
+      "result_parity": null
+    },
+    {
+      "question": "Count the occurrences of every month value.",
+      "expected": {
+        "intent": "value_counts",
+        "column_id": "month"
+      },
+      "http_status": 422,
+      "exact_plan": false,
+      "result_parity": null
+    },
+    {
+      "question": "Count the number of duplicate observations.",
+      "expected": {
+        "intent": "duplicates"
+      },
+      "http_status": 422,
+      "exact_plan": false,
+      "result_parity": null
+    },
+    {
+      "question": "List the largest-profit rows first, using the default number of results.",
+      "expected": {
+        "intent": "top",
+        "column_id": "profit"
+      },
+      "http_status": 200,
+      "exact_plan": false,
+      "result_parity": false
+    },
+    {
+      "question": "Show the lowest-cost rows using the default cutoff.",
+      "expected": {
+        "intent": "bottom",
+        "column_id": "cost"
+      },
+      "http_status": 200,
+      "exact_plan": false,
+      "result_parity": false
+    },
+    {
+      "question": "How many observations does each region have?",
+      "expected": {
+        "intent": "group_count",
+        "group_id": "region"
+      },
+      "http_status": 422,
+      "exact_plan": false,
+      "result_parity": null
+    },
+    {
+      "question": "Add up sales separately for every month.",
+      "expected": {
+        "intent": "group_sum",
+        "column_id": "sales",
+        "group_id": "month"
+      },
+      "http_status": 422,
+      "exact_plan": false,
+      "result_parity": null
+    },
+    {
+      "question": "Calculate average profit within each category.",
+      "expected": {
+        "intent": "group_mean",
+        "column_id": "profit",
+        "group_id": "category"
+      },
+      "http_status": 422,
+      "exact_plan": false,
+      "result_parity": null
+    },
+    {
+      "question": "Calculate the median units separately by region.",
+      "expected": {
+        "intent": "group_median",
+        "column_id": "units",
+        "group_id": "region"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "Show the lowest cost for each month.",
+      "expected": {
+        "intent": "group_min",
+        "column_id": "cost",
+        "group_id": "month"
+      },
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
+    },
+    {
+      "question": "What is each region's highest profit?",
+      "expected": {
+        "intent": "group_max",
+        "column_id": "profit",
+        "group_id": "region"
+      },
+      "http_status": 422,
+      "exact_plan": false,
+      "result_parity": null
+    },
+    {
+      "question": "For each category, add its units.",
+      "expected": {
+        "intent": "group_sum",
+        "column_id": "units",
+        "group_id": "category"
+      },
+      "http_status": 422,
+      "exact_plan": false,
+      "result_parity": null
+    },
+    {
+      "question": "Predict which category will win next quarter.",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "http_status": 422,
+      "exact_plan": true,
+      "result_parity": null
+    },
+    {
+      "question": "Update the region column to uppercase.",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "http_status": 422,
+      "exact_plan": true,
+      "result_parity": null
+    },
+    {
+      "question": "What's the total profit excluding two regions?",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "http_status": 422,
+      "exact_plan": true,
+      "result_parity": null
+    },
+    {
+      "question": "Calculate the mean profit and maximum cost at once.",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "http_status": 422,
+      "exact_plan": true,
+      "result_parity": null
+    },
+    {
+      "question": "Compare these results with our external supplier table.",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "http_status": 422,
+      "exact_plan": true,
+      "result_parity": null
+    },
+    {
+      "question": "What is the average customer age?",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "http_status": 422,
+      "exact_plan": true,
+      "result_parity": null
+    }
+  ]
+}

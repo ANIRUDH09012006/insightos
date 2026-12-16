@@ -6,3 +6,7 @@
 - Verified **10 ML algorithms, 11 statistical tests and 15 chart types** with held-out fixture inference, validity checks and PNG render tests.
 
 The timings describe single CPU runs on a synthetic data fixture; the NLQ metric evaluates exact query plans on an independently authored fixed test set, not answer accuracy. See [validation report](VALIDATION_REPORT.md).
+
+## Optional advanced replacement
+
+- Compiled plain-English questions into read-only DuckDB queries through FastAPI, matching pandas on **15/30** supported independent cases and rejecting **6/6** unsupported cases.

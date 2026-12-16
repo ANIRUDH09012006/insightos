@@ -306,3 +306,9 @@ Interview preparation: DuckDB columnar analytics, ETL/ELT, versioning, leakage, 
 
 
 </details>
+
+## Advanced local workflow
+
+Install the base dependencies, then install `requirements-advanced.txt` to select the advanced benchmark versions. Call `insightos.advanced.load_frame` for CSV, XLSX, JSON, JSONL, Parquet or SQLite (local file/table only). Use `workflow.lazy_profile` for bounded streaming Polars profiling on CSV, Parquet or NDJSON, and `workflow.append_batch` for exact-file deduplicated DuckDB ingestion with transactional schema checks. For SQL, provision `source_data` with `append_batch` or the existing CLI `--duckdb`. Set `INSIGHTOS_DATABASE` to that local database and run `uvicorn insightos.service:app --factory --host 127.0.0.1` (install uvicorn separately); POST `{"question":"total sales by region"}` to `/query`. No user-authentication or arbitrary upload is provided; keep it local. The verified path is the ASGI application via TestClient, not a deployed server.
+
+Use `workflow.select_model` for holdout classification or regression, `unsupervised` for PCA/K-means/isolation forest summaries, and `statistical_insight` for explicitly selected exploratory hypotheses. Validation-selected winners are refit on the development partition and evaluated once on a held-out test partition. Permutation importance is descriptive of the test fixture, not causal or a substitute for SHAP.
