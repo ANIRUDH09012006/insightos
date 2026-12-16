@@ -13,3 +13,5 @@
 - Add advanced automated cleaning policies beyond existing recipes and local SQLite support for additional database engines. Batch deduplication hashes whole files; it does not implement source-system change-data capture.
 - Add MLflow and validated SHAP explainability, a broader assumption-aware statistical recommendation layer and full reports. Current test recommendations are relationship-driven and conclusions report test statistics/p-values, not causal answers.
 - Ollama, LangChain/LlamaIndex, semantic schema embeddings, LLM tool calling and multi-agent orchestration are not part of the verified advanced pipeline. No claim of agent completion or independent general insight-generation accuracy. Improve deterministic SQL coverage on a fresh holdout without retuning the 36-case fixture.
+
+The process-local session/report API is implemented and tested; durable authenticated multi-user/multi-dataset session management and browser UI remain deferred.

@@ -4,6 +4,7 @@ import duckdb
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from .advanced import ask_sql
+from .sessions import install_sessions
 
 class Query(BaseModel):
     question:str=Field(min_length=1,max_length=500)
@@ -22,6 +23,7 @@ def make_app(path):
             return ask_sql(path,body.question)
         except (ValueError,duckdb.Error) as e:
             raise HTTPException(422,'Unsupported query or incompatible data') from e
+    install_sessions(api,path,Query,ask_sql)
     return api
 
 def app():

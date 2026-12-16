@@ -54,3 +54,26 @@ def test_ml_stat_workflow():
     assert len(select_model(f.drop(columns='value'),'class','classification')['test_permutation_importance'])==2
     assert unsupervised(f)['components']==[100,2]
     assert statistical_insight(f,'a','value')['statistic']==pytest.approx(1)
+
+def test_session_reports(database):
+    api=TestClient(make_app(database))
+    sid=api.post('/sessions').json()['session_id']
+    other=api.post('/sessions').json()['session_id']
+    assert api.get('/sessions/bad/report').status_code==404
+    path=f'/sessions/{sid}'
+    assert api.post(path+'/query',json={'question':'DROP TABLE source_data'}).status_code==422
+    assert api.get(path+'/report').json()=={'queries':0,'evidence':[]}
+    for _ in range(11):
+        assert api.post(path+'/query',json={'question':'How many rows?'}).json()['rows']==[[4]]
+    report=api.get(path+'/report').json()
+    assert report['queries']==10 and {r['question'] for r in report['evidence']}=={'How many rows?'}
+    assert api.get(f'/sessions/{other}/report').json()['queries']==0
+
+def test_session_result_cap(tmp_path):
+    db=tmp_path/'many.duckdb'
+    with duckdb.connect(str(db)) as c:
+        c.execute('CREATE TABLE source_data AS SELECT i AS region, i AS sales FROM range(99) t(i)')
+    api=TestClient(make_app(db))
+    sid=api.post('/sessions').json()['session_id']
+    result=api.post(f'/sessions/{sid}/query',json={'question':'How many rows by region?'}).json()
+    assert result['truncated'] and len(result['rows'])==50

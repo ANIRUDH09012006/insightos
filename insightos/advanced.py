@@ -63,7 +63,7 @@ def compile_plan(plan, columns):
     else: raise ValueError('Unknown operation')
     return f'SELECT {expr} AS value FROM source_data'
 
-def ask_sql(path, question):
+def ask_sql(path, question, *, max_results=None):
     # No user SQL reaches DuckDB. External access/extensions are disabled too.
     if re.search(r'\b(?:where|filtered|excluding|except|versus|vs)\b',question,re.I):
         raise ValueError('Filtered or comparative query not supported')
@@ -73,7 +73,15 @@ def ask_sql(path, question):
         columns=[x[0] for x in db.execute('DESCRIBE source_data').fetchall()]
         plan=parse(question,columns)
         sql=compile_plan(plan,columns)
-        result=db.execute(sql)
+        if max_results is not None:
+            if type(max_results) is not int or not 1<=max_results<=10000:
+                raise ValueError('Invalid result limit')
+            result=db.execute(f'SELECT * FROM ({sql}) AS bounded LIMIT {max_results+1}')
+        else:
+            result=db.execute(sql)
         names=[c[0] for c in result.description]
-        return {'plan':plan,'sql':sql,'columns':names,'rows':result.fetchall()}
-
+        rows=result.fetchall()
+        evidence={'plan':plan,'sql':sql,'columns':names,'rows':rows}
+        if max_results is not None:
+            evidence.update(rows=rows[:max_results],truncated=len(rows)>max_results)
+        return evidence
