@@ -1,3 +1,5 @@
-# Status
+# InsightOS status
 
-Core CSV ingestion limits, schema inference, quality profiling, recipe cleaning, deterministic safe-query starter, EDA summaries, pattern findings, chart validation, statistical tests, baseline regression metrics, report writer, and validated local Ollama query-plan client implemented. Ollama is configured for loopback port 11435 with the installed `llama3.2:latest` model; no API key is used. Full platform gates remain in progress.
+- Implemented: local CSV/XLSX/SQLite intake, schema and missingness/duplicate profiling, DuckDB persistence, allowlisted analytics, machine learning, statistics, visualization and NLQ plan execution.
+- Verified: 1 million synthetic rows, 32 operations, 10 algorithms, 11 tests, 15 rendered chart types, and 100 independently specified NLQ questions. See VALIDATION_REPORT.md and machine-readable evidence.
+- Not claimed: production-data timing, production ML quality, unrestricted NLQ, a graphical dashboard, or live local-model benchmark. See UPGRADE_BACKLOG.md.

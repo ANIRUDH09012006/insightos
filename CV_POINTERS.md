@@ -1,11 +1,8 @@
-# InsightOS — CV pointers
+# InsightOS | Python, pandas, DuckDB, SciPy, scikit-learn, Matplotlib, SQLite
 
-**Title:** InsightOS Local End-to-End Data Analytics Platform
+- Profiled and persisted **1,000,000 synthetic records in 2.56 s** at **303.11 MiB peak RSS** using pandas and DuckDB.
+- Executed **32 analytics operations in 0.77 s** on one million in-memory rows, cross-checking **8/8** regional sales totals against SQL.
+- Achieved **68/100 exact NLQ evaluations**, including **10/10 unsupported-query refusals**, through schema-constrained intent and column selection.
+- Verified **10 ML algorithms, 11 statistical tests and 15 chart types** with held-out fixture inference, validity checks and PNG render tests.
 
-**Description:** Built a local analytics foundation combining ingestion, profiling, EDA, safe NLQ, statistics, ML and validated Ollama query plans.
-
-- Implemented and tested CSV ingestion, schema inference, quality profiling, cleaning, EDA summaries, pattern findings and chart validation with 4 passing tests.
-- Integrated Ollama `llama3.2:latest` through a loopback-only structured JSON contract and rejected invalid/unknown-column plans before execution.
-- Added deterministic Pearson/Welch tests, baseline regression metrics and report artifacts; full DuckDB/ML/chart benchmark capacity remains pending.
-
-**Stack:** Python 3.11, pandas, NumPy, SciPy, scikit-learn, Ollama, local LLM, Streamlit/Plotly, Pydantic target, DuckDB target.
+The timings describe single CPU runs on a synthetic data fixture; the NLQ metric evaluates exact query plans on an independently authored fixed test set, not answer accuracy. See [validation report](VALIDATION_REPORT.md).

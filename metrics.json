@@ -1,1 +1,32 @@
-{"mode":"fixture","tests_passed":4,"ollama_query_plan":1,"functional_eda_operations":3,"gold_nlq_accuracy":null,"max_verified_rows":null,"status":"PARTIAL"}
+{
+  "synthetic_rows": 1000000,
+  "data_columns_excluding_row_id": 8,
+  "source_csv_bytes": 57104639,
+  "source_sha256": "184f06eff639acdb25e6552bf963bb088a0f49253d8daac7792839540de2f037",
+  "synthetic_generation_seconds_excluded": 0.7835305069999947,
+  "cli_ingest_profile_duckdb_two_queries_seconds": 2.5579628529999923,
+  "cli_peak_process_rss_mib": 303.109375,
+  "full_memory_workload": {
+    "operations_executed": 32,
+    "seconds_excludes_csv_read": 0.7701800410000033
+  },
+  "independent_duckdb_crosscheck": {
+    "rows": 1000000,
+    "missing_profit": 58824,
+    "sales_group_totals_matched": 8
+  },
+  "registered_capabilities": {
+    "analytical_operations": 32,
+    "ml_algorithms": 10,
+    "statistical_tests": 11,
+    "chart_renderers": 15
+  },
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "duckdb": "1.1.3"
+  }
+}

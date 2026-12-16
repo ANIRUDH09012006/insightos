@@ -1,0 +1,1211 @@
+{
+  "parser_sha256": "dd3850703e2e48925c3da9703f01e6b154b8e23136a7f567b0bbfe03db08940c",
+  "fixture_sha256": "6b43f884be2a4e37655eae08fd5905e571868c293ee5c980b9151b46df4e0961",
+  "cases": 100,
+  "correct": 68,
+  "plan_exact_match": 0.68,
+  "counts": {
+    "total": 68,
+    "supported_total": 90,
+    "supported_correct": 58,
+    "false_refusals": 26,
+    "unsupported_total": 10,
+    "unsupported_correct": 10
+  },
+  "wall_ms": 7.506930999994665,
+  "questions": [
+    {
+      "question": "How many rows are in this dataset?",
+      "expected": {
+        "column_id": null,
+        "intent": "count"
+      },
+      "actual": {
+        "intent": "count",
+        "column_id": null
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What's the total number of records?",
+      "expected": {
+        "column_id": null,
+        "intent": "count"
+      },
+      "actual": {
+        "intent": "count",
+        "column_id": null
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Give me the row count.",
+      "expected": {
+        "column_id": null,
+        "intent": "count"
+      },
+      "actual": {
+        "intent": "count",
+        "column_id": null
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What's the total sales amount?",
+      "expected": {
+        "column_id": "sales",
+        "intent": "sum"
+      },
+      "actual": {
+        "intent": "sum",
+        "column_id": "sales"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Add up all costs.",
+      "expected": {
+        "column_id": "cost",
+        "intent": "sum"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "How many units were sold altogether?",
+      "expected": {
+        "column_id": "units",
+        "intent": "sum"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Give me cumulative profit across the full table.",
+      "expected": {
+        "column_id": "profit",
+        "intent": "sum"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "What is the average value of sales?",
+      "expected": {
+        "column_id": "sales",
+        "intent": "mean"
+      },
+      "actual": {
+        "intent": "mean",
+        "column_id": "sales"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What's the mean cost?",
+      "expected": {
+        "column_id": "cost",
+        "intent": "mean"
+      },
+      "actual": {
+        "intent": "mean",
+        "column_id": "cost"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "On average, how many units does a record contain?",
+      "expected": {
+        "column_id": "units",
+        "intent": "mean"
+      },
+      "actual": {
+        "intent": "mean",
+        "column_id": "units"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is mean profit per record?",
+      "expected": {
+        "column_id": "profit",
+        "intent": "mean"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Find the median sales value.",
+      "expected": {
+        "column_id": "sales",
+        "intent": "median"
+      },
+      "actual": {
+        "intent": "median",
+        "column_id": "sales"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is the middle value of cost?",
+      "expected": {
+        "column_id": "cost",
+        "intent": "median"
+      },
+      "actual": {
+        "intent": "median",
+        "column_id": "cost"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What's the median number of units?",
+      "expected": {
+        "column_id": "units",
+        "intent": "median"
+      },
+      "actual": {
+        "intent": "median",
+        "column_id": "units"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Show the 50th percentile of profit.",
+      "expected": {
+        "column_id": "profit",
+        "intent": "median"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "What is the lowest sales value?",
+      "expected": {
+        "column_id": "sales",
+        "intent": "min"
+      },
+      "actual": {
+        "intent": "min",
+        "column_id": "sales"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Find the minimum cost.",
+      "expected": {
+        "column_id": "cost",
+        "intent": "min"
+      },
+      "actual": {
+        "intent": "min",
+        "column_id": "cost"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Smallest unit count?",
+      "expected": {
+        "column_id": "units",
+        "intent": "min"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "What was the least profit on any row?",
+      "expected": {
+        "column_id": "profit",
+        "intent": "min"
+      },
+      "actual": {
+        "intent": "min",
+        "column_id": "profit"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is the maximum sales value?",
+      "expected": {
+        "column_id": "sales",
+        "intent": "max"
+      },
+      "actual": {
+        "intent": "max",
+        "column_id": "sales"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Show me the highest cost.",
+      "expected": {
+        "column_id": "cost",
+        "intent": "max"
+      },
+      "actual": {
+        "intent": "max",
+        "column_id": "cost"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Which is the largest value in units?",
+      "expected": {
+        "column_id": "units",
+        "intent": "max"
+      },
+      "actual": {
+        "intent": "max",
+        "column_id": "units"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What's the greatest recorded profit?",
+      "expected": {
+        "column_id": "profit",
+        "intent": "max"
+      },
+      "actual": {
+        "intent": "max",
+        "column_id": "profit"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Give the standard deviation of sales.",
+      "expected": {
+        "column_id": "sales",
+        "intent": "std"
+      },
+      "actual": {
+        "intent": "std",
+        "column_id": "sales"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "How dispersed is cost, measured by standard deviation?",
+      "expected": {
+        "column_id": "cost",
+        "intent": "std"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Compute the sample standard deviation for units.",
+      "expected": {
+        "column_id": "units",
+        "intent": "std"
+      },
+      "actual": {
+        "intent": "std",
+        "column_id": "units"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is the variance of profit?",
+      "expected": {
+        "column_id": "profit",
+        "intent": "variance"
+      },
+      "actual": {
+        "intent": "variance",
+        "column_id": "profit"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Calculate sales variance, not standard deviation.",
+      "expected": {
+        "column_id": "sales",
+        "intent": "variance"
+      },
+      "actual": {
+        "intent": "std",
+        "column_id": "sales"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Find the sample variance of cost.",
+      "expected": {
+        "column_id": "cost",
+        "intent": "variance"
+      },
+      "actual": {
+        "intent": "variance",
+        "column_id": "cost"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Find the first quartile of sales.",
+      "expected": {
+        "column_id": "sales",
+        "intent": "q1"
+      },
+      "actual": {
+        "intent": "q1",
+        "column_id": "sales"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is the 25th percentile of profit?",
+      "expected": {
+        "column_id": "profit",
+        "intent": "q1"
+      },
+      "actual": {
+        "intent": "q1",
+        "column_id": "profit"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Compute the lower quartile for units.",
+      "expected": {
+        "column_id": "units",
+        "intent": "q1"
+      },
+      "actual": {
+        "intent": "q1",
+        "column_id": "units"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Show the upper quartile for cost.",
+      "expected": {
+        "column_id": "cost",
+        "intent": "q3"
+      },
+      "actual": {
+        "intent": "q3",
+        "column_id": "cost"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is the third quartile of sales?",
+      "expected": {
+        "column_id": "sales",
+        "intent": "q3"
+      },
+      "actual": {
+        "intent": "q3",
+        "column_id": "sales"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Compute the 75th percentile of profit.",
+      "expected": {
+        "column_id": "profit",
+        "intent": "q3"
+      },
+      "actual": {
+        "intent": "q3",
+        "column_id": "profit"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is the interquartile range of units?",
+      "expected": {
+        "column_id": "units",
+        "intent": "iqr"
+      },
+      "actual": {
+        "intent": "iqr",
+        "column_id": "units"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Calculate the IQR of cost.",
+      "expected": {
+        "column_id": "cost",
+        "intent": "iqr"
+      },
+      "actual": {
+        "intent": "iqr",
+        "column_id": "cost"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is the range from the lowest to the highest profit?",
+      "expected": {
+        "column_id": "profit",
+        "intent": "range"
+      },
+      "actual": {
+        "intent": "range",
+        "column_id": "profit"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Subtract the minimum sales from the maximum sales.",
+      "expected": {
+        "column_id": "sales",
+        "intent": "range"
+      },
+      "actual": {
+        "intent": "min",
+        "column_id": "sales"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Which region occurs most frequently?",
+      "expected": {
+        "column_id": "region",
+        "intent": "mode"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Show the most common category.",
+      "expected": {
+        "column_id": "category",
+        "intent": "mode"
+      },
+      "actual": {
+        "intent": "mode",
+        "column_id": "category"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Find the mode of month.",
+      "expected": {
+        "column_id": "month",
+        "intent": "mode"
+      },
+      "actual": {
+        "intent": "mode",
+        "column_id": "month"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "How many sales cells are empty?",
+      "expected": {
+        "column_id": "sales",
+        "intent": "missing"
+      },
+      "actual": {
+        "intent": "missing",
+        "column_id": "sales"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Count nulls in cost.",
+      "expected": {
+        "column_id": "cost",
+        "intent": "missing"
+      },
+      "actual": {
+        "intent": "missing",
+        "column_id": "cost"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "How many observations have no region?",
+      "expected": {
+        "column_id": "region",
+        "intent": "missing"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Count the missing category entries.",
+      "expected": {
+        "column_id": "category",
+        "intent": "missing"
+      },
+      "actual": {
+        "intent": "missing",
+        "column_id": "category"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "How many rows have a non-null units value?",
+      "expected": {
+        "column_id": "units",
+        "intent": "nonmissing"
+      },
+      "actual": {
+        "intent": "nonmissing",
+        "column_id": "units"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Count the observed profit values, excluding blanks.",
+      "expected": {
+        "column_id": "profit",
+        "intent": "nonmissing"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "How many month entries are present?",
+      "expected": {
+        "column_id": "month",
+        "intent": "nonmissing"
+      },
+      "actual": {
+        "intent": "nonmissing",
+        "column_id": "month"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What percentage of cost entries are missing?",
+      "expected": {
+        "column_id": "cost",
+        "intent": "missing_rate"
+      },
+      "actual": {
+        "intent": "missing_rate",
+        "column_id": "cost"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What is the missing-value rate for sales?",
+      "expected": {
+        "column_id": "sales",
+        "intent": "missing_rate"
+      },
+      "actual": {
+        "intent": "missing",
+        "column_id": "sales"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "What share of category values is blank?",
+      "expected": {
+        "column_id": "category",
+        "intent": "missing_rate"
+      },
+      "actual": {
+        "intent": "missing_rate",
+        "column_id": "category"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "How many distinct regions are represented?",
+      "expected": {
+        "column_id": "region",
+        "intent": "distinct"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "What's the count of unique categories?",
+      "expected": {
+        "column_id": "category",
+        "intent": "distinct"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "How many different months are present?",
+      "expected": {
+        "column_id": "month",
+        "intent": "distinct"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Count the distinct values of units.",
+      "expected": {
+        "column_id": "units",
+        "intent": "distinct"
+      },
+      "actual": {
+        "intent": "distinct",
+        "column_id": "units"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Give me a frequency table for region.",
+      "expected": {
+        "column_id": "region",
+        "intent": "value_counts"
+      },
+      "actual": {
+        "intent": "value_counts",
+        "column_id": "region"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Show the count for each distinct category value.",
+      "expected": {
+        "column_id": "category",
+        "intent": "value_counts"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "How often does each month occur?",
+      "expected": {
+        "column_id": "month",
+        "intent": "value_counts"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "How many duplicate rows are there?",
+      "expected": {
+        "column_id": null,
+        "intent": "duplicates"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Count repeated full records.",
+      "expected": {
+        "column_id": null,
+        "intent": "duplicates"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Show the top rows ranked by sales.",
+      "expected": {
+        "column_id": "sales",
+        "intent": "top"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "List the records with the greatest profit first, using the default cutoff.",
+      "expected": {
+        "column_id": "profit",
+        "intent": "top"
+      },
+      "actual": {
+        "intent": "max",
+        "column_id": "profit"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "List the bottom records by cost.",
+      "expected": {
+        "column_id": "cost",
+        "intent": "bottom"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Show rows with the smallest units using the default result size.",
+      "expected": {
+        "column_id": "units",
+        "intent": "bottom"
+      },
+      "actual": {
+        "intent": "min",
+        "column_id": "units"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "How many records are in each region?",
+      "expected": {
+        "column_id": null,
+        "intent": "group_count",
+        "group_id": "region"
+      },
+      "actual": {
+        "intent": "group_count",
+        "column_id": null,
+        "group_id": "region"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Break down row counts by category.",
+      "expected": {
+        "column_id": null,
+        "intent": "group_count",
+        "group_id": "category"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Count rows per month.",
+      "expected": {
+        "column_id": null,
+        "intent": "group_count",
+        "group_id": "month"
+      },
+      "actual": {
+        "intent": "group_count",
+        "column_id": null,
+        "group_id": "month"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Total up sales for each region.",
+      "expected": {
+        "column_id": "sales",
+        "intent": "group_sum",
+        "group_id": "region"
+      },
+      "actual": {
+        "intent": "group_sum",
+        "column_id": "sales",
+        "group_id": "region"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Give total profit broken down by category.",
+      "expected": {
+        "column_id": "profit",
+        "intent": "group_sum",
+        "group_id": "category"
+      },
+      "actual": {
+        "intent": "group_sum",
+        "column_id": "profit",
+        "group_id": "category"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Sum units by month.",
+      "expected": {
+        "column_id": "units",
+        "intent": "group_sum",
+        "group_id": "month"
+      },
+      "actual": {
+        "intent": "group_sum",
+        "column_id": "units",
+        "group_id": "month"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "How much was spent altogether in each region?",
+      "expected": {
+        "column_id": "cost",
+        "intent": "group_sum",
+        "group_id": "region"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "What's the average sales value in each region?",
+      "expected": {
+        "column_id": "sales",
+        "intent": "group_mean",
+        "group_id": "region"
+      },
+      "actual": {
+        "intent": "group_mean",
+        "column_id": "sales",
+        "group_id": "region"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Calculate mean profit by category.",
+      "expected": {
+        "column_id": "profit",
+        "intent": "group_mean",
+        "group_id": "category"
+      },
+      "actual": {
+        "intent": "group_mean",
+        "column_id": "profit",
+        "group_id": "category"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Show average units per row for every month.",
+      "expected": {
+        "column_id": "units",
+        "intent": "group_mean",
+        "group_id": "month"
+      },
+      "actual": {
+        "intent": "group_mean",
+        "column_id": "units",
+        "group_id": "month"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Compare categories by average cost.",
+      "expected": {
+        "column_id": "cost",
+        "intent": "group_mean",
+        "group_id": "category"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "Give median sales for each region.",
+      "expected": {
+        "column_id": "sales",
+        "intent": "group_median",
+        "group_id": "region"
+      },
+      "actual": {
+        "intent": "group_median",
+        "column_id": "sales",
+        "group_id": "region"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Find the median profit grouped by month.",
+      "expected": {
+        "column_id": "profit",
+        "intent": "group_median",
+        "group_id": "month"
+      },
+      "actual": {
+        "intent": "group_median",
+        "column_id": "profit",
+        "group_id": "month"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Compare categories by median cost.",
+      "expected": {
+        "column_id": "cost",
+        "intent": "group_median",
+        "group_id": "category"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "What's the minimum cost for each category?",
+      "expected": {
+        "column_id": "cost",
+        "intent": "group_min",
+        "group_id": "category"
+      },
+      "actual": {
+        "intent": "group_min",
+        "column_id": "cost",
+        "group_id": "category"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Find the lowest sales value in each month.",
+      "expected": {
+        "column_id": "sales",
+        "intent": "group_min",
+        "group_id": "month"
+      },
+      "actual": {
+        "intent": "group_min",
+        "column_id": "sales",
+        "group_id": "month"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Show the smallest profit by region.",
+      "expected": {
+        "column_id": "profit",
+        "intent": "group_min",
+        "group_id": "region"
+      },
+      "actual": {
+        "intent": "group_min",
+        "column_id": "profit",
+        "group_id": "region"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What's the maximum profit for each region?",
+      "expected": {
+        "column_id": "profit",
+        "intent": "group_max",
+        "group_id": "region"
+      },
+      "actual": {
+        "intent": "group_max",
+        "column_id": "profit",
+        "group_id": "region"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Show the greatest units value per category.",
+      "expected": {
+        "column_id": "units",
+        "intent": "group_max",
+        "group_id": "category"
+      },
+      "actual": {
+        "intent": "group_max",
+        "column_id": "units",
+        "group_id": "category"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What was the highest sales value in each month?",
+      "expected": {
+        "column_id": "sales",
+        "intent": "group_max",
+        "group_id": "month"
+      },
+      "actual": {
+        "intent": "group_max",
+        "column_id": "sales",
+        "group_id": "month"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Split the dataset into regions and tell me how many rows belong to each.",
+      "expected": {
+        "column_id": null,
+        "intent": "group_count",
+        "group_id": "region"
+      },
+      "actual": {
+        "intent": "count",
+        "column_id": null
+      },
+      "exact_match": false
+    },
+    {
+      "question": "For every region, add up its profit.",
+      "expected": {
+        "column_id": "profit",
+        "intent": "group_sum",
+        "group_id": "region"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "For each month, what is the average cost of a row?",
+      "expected": {
+        "column_id": "cost",
+        "intent": "group_mean",
+        "group_id": "month"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "What is the size of the table in records, regardless of whether fields are blank?",
+      "expected": {
+        "column_id": null,
+        "intent": "count"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": false
+    },
+    {
+      "question": "How many rows have profit missing but without any filter on the other fields?",
+      "expected": {
+        "column_id": "profit",
+        "intent": "missing"
+      },
+      "actual": {
+        "intent": "missing",
+        "column_id": "profit"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Forecast sales for the next six months.",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "What's the average of the revenue column?",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Delete all rows where profit is negative.",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Show profit only for the West region and exclude January.",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Which region should we close to increase next year's margin?",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Can you send this table to my manager?",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Fit a neural network to predict profit from sales.",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Which records matter most?",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Join this table to our customer database by customer ID.",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": true
+    },
+    {
+      "question": "Calculate both median cost and mean profit in the same answer.",
+      "expected": {
+        "intent": "unsupported"
+      },
+      "actual": {
+        "intent": "unsupported"
+      },
+      "exact_match": true
+    }
+  ]
+}

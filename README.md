@@ -1,3 +1,22 @@
+# InsightOS — CPU-first dataset analytics
+
+**Implemented and verified:** CSV, Excel and SQLite input; DuckDB-backed local persistence; 32 pandas analytics operations, 10 scikit-learn algorithms, 11 SciPy statistical tests, 15 Matplotlib chart renderers, and constrained natural-language query planning. Base functionality runs locally without APIs or credentials. Scripted ML, statistics and charts are Python API features; the CLI directly supports ingestion, profiling, persistence and natural-language queries. This is not an assertion that the roadmap/UI below is complete.
+
+```bash
+python -m pip install pandas numpy scipy scikit-learn matplotlib openpyxl duckdb pytest
+python -m insightos.cli path/to/input.csv --out outputs/run --duckdb --ask "How many rows?" --ask "What is average sales by region?"
+python -m pytest -q
+PYTHONPATH=. python benchmarks/benchmark_platform.py
+PYTHONPATH=. python benchmarks/evaluate_nlq.py
+```
+
+On Windows PowerShell use `$env:PYTHONPATH = "."` before benchmark scripts rather than the shell prefix. For SQLite add `--sqlite-table <table_name>`. Invoke `operations.execute`, `ml.fit_algorithm`, `stats.run_test` and `charts.render_chart` from Python. Each accepts explicit allowlisted operations; NLQ does not execute model-generated code or SQL.
+
+Evidence: [validation methodology](VALIDATION_REPORT.md), [scale metrics](metrics.json), [all 100 exact-plan results](benchmarks/nlq_results.json), and [CV bullets](CV_POINTERS.md). See [upgrade backlog](UPGRADE_BACKLOG.md) for remaining scope.
+
+<details>
+<summary>Original specification and planned expansions (not implementation evidence)</summary>
+
 # InsightOS — AI-Powered End-to-End Data Analytics Platform
 **Implementation specification v1.0 · Project 06 · repository: insightos**
 
@@ -285,3 +304,5 @@ AppTest on core pages where supported plus manual real UI smoke: invalid source,
 - "Reduced repeatable analysis time by [R]% relative to a documented manual baseline" ONLY if measured.
 Interview preparation: DuckDB columnar analytics, ETL/ELT, versioning, leakage, imputation, hypotheses/effect/p-values and correction, train/val/test, clustering/silhouette, typed JSON contracts, safe SQL compilation, performance/limits and privacy. No unsupported automatic causal inference, commercial uptake, paid API claims or business outcomes.
 
+
+</details>

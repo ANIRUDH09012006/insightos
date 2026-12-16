@@ -1,6 +1,9 @@
-metric,value,unit,mode
-tests_passed,4,count,fixture
-ollama_query_plan,1,successful_response,local_llm
-functional_eda_operations,3,count,fixture
-gold_nlq_accuracy,,percent,not_run
-max_verified_rows,,count,not_run
+benchmark,scope,value,unit
+cli_synthetic_pipeline,1000000 rows CSV ingest profile persistence plus 2 queries,2.557962853,seconds
+cli_peak_rss,isolated Linux child process,303.109375,MiB
+in_memory_operations,32 operations each on 1000000 rows,0.770180041,seconds
+duckdb_regional_total_crosscheck,matched regional groups,8,groups
+nlq_exact_plan,100 independent labeled prompts,68,correct
+nlq_supported_exact_plan,90 supported prompts,58,correct
+nlq_correct_refusal,10 unsupported prompts,10,correct
+pytest,final local suite,79,passed

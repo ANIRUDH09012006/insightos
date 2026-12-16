@@ -1,0 +1,705 @@
+[
+  {
+    "question": "How many rows are in this dataset?",
+    "expected": {
+      "intent": "count"
+    }
+  },
+  {
+    "question": "What's the total number of records?",
+    "expected": {
+      "intent": "count"
+    }
+  },
+  {
+    "question": "Give me the row count.",
+    "expected": {
+      "intent": "count"
+    }
+  },
+  {
+    "question": "What's the total sales amount?",
+    "expected": {
+      "intent": "sum",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "Add up all costs.",
+    "expected": {
+      "intent": "sum",
+      "column_id": "cost"
+    }
+  },
+  {
+    "question": "How many units were sold altogether?",
+    "expected": {
+      "intent": "sum",
+      "column_id": "units"
+    }
+  },
+  {
+    "question": "Give me cumulative profit across the full table.",
+    "expected": {
+      "intent": "sum",
+      "column_id": "profit"
+    }
+  },
+  {
+    "question": "What is the average value of sales?",
+    "expected": {
+      "intent": "mean",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "What's the mean cost?",
+    "expected": {
+      "intent": "mean",
+      "column_id": "cost"
+    }
+  },
+  {
+    "question": "On average, how many units does a record contain?",
+    "expected": {
+      "intent": "mean",
+      "column_id": "units"
+    }
+  },
+  {
+    "question": "What is mean profit per record?",
+    "expected": {
+      "intent": "mean",
+      "column_id": "profit"
+    }
+  },
+  {
+    "question": "Find the median sales value.",
+    "expected": {
+      "intent": "median",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "What is the middle value of cost?",
+    "expected": {
+      "intent": "median",
+      "column_id": "cost"
+    }
+  },
+  {
+    "question": "What's the median number of units?",
+    "expected": {
+      "intent": "median",
+      "column_id": "units"
+    }
+  },
+  {
+    "question": "Show the 50th percentile of profit.",
+    "expected": {
+      "intent": "median",
+      "column_id": "profit"
+    }
+  },
+  {
+    "question": "What is the lowest sales value?",
+    "expected": {
+      "intent": "min",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "Find the minimum cost.",
+    "expected": {
+      "intent": "min",
+      "column_id": "cost"
+    }
+  },
+  {
+    "question": "Smallest unit count?",
+    "expected": {
+      "intent": "min",
+      "column_id": "units"
+    }
+  },
+  {
+    "question": "What was the least profit on any row?",
+    "expected": {
+      "intent": "min",
+      "column_id": "profit"
+    }
+  },
+  {
+    "question": "What is the maximum sales value?",
+    "expected": {
+      "intent": "max",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "Show me the highest cost.",
+    "expected": {
+      "intent": "max",
+      "column_id": "cost"
+    }
+  },
+  {
+    "question": "Which is the largest value in units?",
+    "expected": {
+      "intent": "max",
+      "column_id": "units"
+    }
+  },
+  {
+    "question": "What's the greatest recorded profit?",
+    "expected": {
+      "intent": "max",
+      "column_id": "profit"
+    }
+  },
+  {
+    "question": "Give the standard deviation of sales.",
+    "expected": {
+      "intent": "std",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "How dispersed is cost, measured by standard deviation?",
+    "expected": {
+      "intent": "std",
+      "column_id": "cost"
+    }
+  },
+  {
+    "question": "Compute the sample standard deviation for units.",
+    "expected": {
+      "intent": "std",
+      "column_id": "units"
+    }
+  },
+  {
+    "question": "What is the variance of profit?",
+    "expected": {
+      "intent": "variance",
+      "column_id": "profit"
+    }
+  },
+  {
+    "question": "Calculate sales variance, not standard deviation.",
+    "expected": {
+      "intent": "variance",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "Find the sample variance of cost.",
+    "expected": {
+      "intent": "variance",
+      "column_id": "cost"
+    }
+  },
+  {
+    "question": "Find the first quartile of sales.",
+    "expected": {
+      "intent": "q1",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "What is the 25th percentile of profit?",
+    "expected": {
+      "intent": "q1",
+      "column_id": "profit"
+    }
+  },
+  {
+    "question": "Compute the lower quartile for units.",
+    "expected": {
+      "intent": "q1",
+      "column_id": "units"
+    }
+  },
+  {
+    "question": "Show the upper quartile for cost.",
+    "expected": {
+      "intent": "q3",
+      "column_id": "cost"
+    }
+  },
+  {
+    "question": "What is the third quartile of sales?",
+    "expected": {
+      "intent": "q3",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "Compute the 75th percentile of profit.",
+    "expected": {
+      "intent": "q3",
+      "column_id": "profit"
+    }
+  },
+  {
+    "question": "What is the interquartile range of units?",
+    "expected": {
+      "intent": "iqr",
+      "column_id": "units"
+    }
+  },
+  {
+    "question": "Calculate the IQR of cost.",
+    "expected": {
+      "intent": "iqr",
+      "column_id": "cost"
+    }
+  },
+  {
+    "question": "What is the range from the lowest to the highest profit?",
+    "expected": {
+      "intent": "range",
+      "column_id": "profit"
+    }
+  },
+  {
+    "question": "Subtract the minimum sales from the maximum sales.",
+    "expected": {
+      "intent": "range",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "Which region occurs most frequently?",
+    "expected": {
+      "intent": "mode",
+      "column_id": "region"
+    }
+  },
+  {
+    "question": "Show the most common category.",
+    "expected": {
+      "intent": "mode",
+      "column_id": "category"
+    }
+  },
+  {
+    "question": "Find the mode of month.",
+    "expected": {
+      "intent": "mode",
+      "column_id": "month"
+    }
+  },
+  {
+    "question": "How many sales cells are empty?",
+    "expected": {
+      "intent": "missing",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "Count nulls in cost.",
+    "expected": {
+      "intent": "missing",
+      "column_id": "cost"
+    }
+  },
+  {
+    "question": "How many observations have no region?",
+    "expected": {
+      "intent": "missing",
+      "column_id": "region"
+    }
+  },
+  {
+    "question": "Count the missing category entries.",
+    "expected": {
+      "intent": "missing",
+      "column_id": "category"
+    }
+  },
+  {
+    "question": "How many rows have a non-null units value?",
+    "expected": {
+      "intent": "nonmissing",
+      "column_id": "units"
+    }
+  },
+  {
+    "question": "Count the observed profit values, excluding blanks.",
+    "expected": {
+      "intent": "nonmissing",
+      "column_id": "profit"
+    }
+  },
+  {
+    "question": "How many month entries are present?",
+    "expected": {
+      "intent": "nonmissing",
+      "column_id": "month"
+    }
+  },
+  {
+    "question": "What percentage of cost entries are missing?",
+    "expected": {
+      "intent": "missing_rate",
+      "column_id": "cost"
+    }
+  },
+  {
+    "question": "What is the missing-value rate for sales?",
+    "expected": {
+      "intent": "missing_rate",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "What share of category values is blank?",
+    "expected": {
+      "intent": "missing_rate",
+      "column_id": "category"
+    }
+  },
+  {
+    "question": "How many distinct regions are represented?",
+    "expected": {
+      "intent": "distinct",
+      "column_id": "region"
+    }
+  },
+  {
+    "question": "What's the count of unique categories?",
+    "expected": {
+      "intent": "distinct",
+      "column_id": "category"
+    }
+  },
+  {
+    "question": "How many different months are present?",
+    "expected": {
+      "intent": "distinct",
+      "column_id": "month"
+    }
+  },
+  {
+    "question": "Count the distinct values of units.",
+    "expected": {
+      "intent": "distinct",
+      "column_id": "units"
+    }
+  },
+  {
+    "question": "Give me a frequency table for region.",
+    "expected": {
+      "intent": "value_counts",
+      "column_id": "region"
+    }
+  },
+  {
+    "question": "Show the count for each distinct category value.",
+    "expected": {
+      "intent": "value_counts",
+      "column_id": "category"
+    }
+  },
+  {
+    "question": "How often does each month occur?",
+    "expected": {
+      "intent": "value_counts",
+      "column_id": "month"
+    }
+  },
+  {
+    "question": "How many duplicate rows are there?",
+    "expected": {
+      "intent": "duplicates"
+    }
+  },
+  {
+    "question": "Count repeated full records.",
+    "expected": {
+      "intent": "duplicates"
+    }
+  },
+  {
+    "question": "Show the top rows ranked by sales.",
+    "expected": {
+      "intent": "top",
+      "column_id": "sales"
+    }
+  },
+  {
+    "question": "List the records with the greatest profit first, using the default cutoff.",
+    "expected": {
+      "intent": "top",
+      "column_id": "profit"
+    }
+  },
+  {
+    "question": "List the bottom records by cost.",
+    "expected": {
+      "intent": "bottom",
+      "column_id": "cost"
+    }
+  },
+  {
+    "question": "Show rows with the smallest units using the default result size.",
+    "expected": {
+      "intent": "bottom",
+      "column_id": "units"
+    }
+  },
+  {
+    "question": "How many records are in each region?",
+    "expected": {
+      "intent": "group_count",
+      "group_id": "region"
+    }
+  },
+  {
+    "question": "Break down row counts by category.",
+    "expected": {
+      "intent": "group_count",
+      "group_id": "category"
+    }
+  },
+  {
+    "question": "Count rows per month.",
+    "expected": {
+      "intent": "group_count",
+      "group_id": "month"
+    }
+  },
+  {
+    "question": "Total up sales for each region.",
+    "expected": {
+      "intent": "group_sum",
+      "column_id": "sales",
+      "group_id": "region"
+    }
+  },
+  {
+    "question": "Give total profit broken down by category.",
+    "expected": {
+      "intent": "group_sum",
+      "column_id": "profit",
+      "group_id": "category"
+    }
+  },
+  {
+    "question": "Sum units by month.",
+    "expected": {
+      "intent": "group_sum",
+      "column_id": "units",
+      "group_id": "month"
+    }
+  },
+  {
+    "question": "How much was spent altogether in each region?",
+    "expected": {
+      "intent": "group_sum",
+      "column_id": "cost",
+      "group_id": "region"
+    }
+  },
+  {
+    "question": "What's the average sales value in each region?",
+    "expected": {
+      "intent": "group_mean",
+      "column_id": "sales",
+      "group_id": "region"
+    }
+  },
+  {
+    "question": "Calculate mean profit by category.",
+    "expected": {
+      "intent": "group_mean",
+      "column_id": "profit",
+      "group_id": "category"
+    }
+  },
+  {
+    "question": "Show average units per row for every month.",
+    "expected": {
+      "intent": "group_mean",
+      "column_id": "units",
+      "group_id": "month"
+    }
+  },
+  {
+    "question": "Compare categories by average cost.",
+    "expected": {
+      "intent": "group_mean",
+      "column_id": "cost",
+      "group_id": "category"
+    }
+  },
+  {
+    "question": "Give median sales for each region.",
+    "expected": {
+      "intent": "group_median",
+      "column_id": "sales",
+      "group_id": "region"
+    }
+  },
+  {
+    "question": "Find the median profit grouped by month.",
+    "expected": {
+      "intent": "group_median",
+      "column_id": "profit",
+      "group_id": "month"
+    }
+  },
+  {
+    "question": "Compare categories by median cost.",
+    "expected": {
+      "intent": "group_median",
+      "column_id": "cost",
+      "group_id": "category"
+    }
+  },
+  {
+    "question": "What's the minimum cost for each category?",
+    "expected": {
+      "intent": "group_min",
+      "column_id": "cost",
+      "group_id": "category"
+    }
+  },
+  {
+    "question": "Find the lowest sales value in each month.",
+    "expected": {
+      "intent": "group_min",
+      "column_id": "sales",
+      "group_id": "month"
+    }
+  },
+  {
+    "question": "Show the smallest profit by region.",
+    "expected": {
+      "intent": "group_min",
+      "column_id": "profit",
+      "group_id": "region"
+    }
+  },
+  {
+    "question": "What's the maximum profit for each region?",
+    "expected": {
+      "intent": "group_max",
+      "column_id": "profit",
+      "group_id": "region"
+    }
+  },
+  {
+    "question": "Show the greatest units value per category.",
+    "expected": {
+      "intent": "group_max",
+      "column_id": "units",
+      "group_id": "category"
+    }
+  },
+  {
+    "question": "What was the highest sales value in each month?",
+    "expected": {
+      "intent": "group_max",
+      "column_id": "sales",
+      "group_id": "month"
+    }
+  },
+  {
+    "question": "Split the dataset into regions and tell me how many rows belong to each.",
+    "expected": {
+      "intent": "group_count",
+      "group_id": "region"
+    }
+  },
+  {
+    "question": "For every region, add up its profit.",
+    "expected": {
+      "intent": "group_sum",
+      "column_id": "profit",
+      "group_id": "region"
+    }
+  },
+  {
+    "question": "For each month, what is the average cost of a row?",
+    "expected": {
+      "intent": "group_mean",
+      "column_id": "cost",
+      "group_id": "month"
+    }
+  },
+  {
+    "question": "What is the size of the table in records, regardless of whether fields are blank?",
+    "expected": {
+      "intent": "count"
+    }
+  },
+  {
+    "question": "How many rows have profit missing but without any filter on the other fields?",
+    "expected": {
+      "intent": "missing",
+      "column_id": "profit"
+    }
+  },
+  {
+    "question": "Forecast sales for the next six months.",
+    "expected": {
+      "intent": "unsupported"
+    }
+  },
+  {
+    "question": "What's the average of the revenue column?",
+    "expected": {
+      "intent": "unsupported"
+    }
+  },
+  {
+    "question": "Delete all rows where profit is negative.",
+    "expected": {
+      "intent": "unsupported"
+    }
+  },
+  {
+    "question": "Show profit only for the West region and exclude January.",
+    "expected": {
+      "intent": "unsupported"
+    }
+  },
+  {
+    "question": "Which region should we close to increase next year's margin?",
+    "expected": {
+      "intent": "unsupported"
+    }
+  },
+  {
+    "question": "Can you send this table to my manager?",
+    "expected": {
+      "intent": "unsupported"
+    }
+  },
+  {
+    "question": "Fit a neural network to predict profit from sales.",
+    "expected": {
+      "intent": "unsupported"
+    }
+  },
+  {
+    "question": "Which records matter most?",
+    "expected": {
+      "intent": "unsupported"
+    }
+  },
+  {
+    "question": "Join this table to our customer database by customer ID.",
+    "expected": {
+      "intent": "unsupported"
+    }
+  },
+  {
+    "question": "Calculate both median cost and mean profit in the same answer.",
+    "expected": {
+      "intent": "unsupported"
+    }
+  }
+]
