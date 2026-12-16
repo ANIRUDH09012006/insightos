@@ -1,0 +1,6 @@
+metric,value,unit,mode
+tests_passed,4,count,fixture
+ollama_query_plan,1,successful_response,local_llm
+functional_eda_operations,3,count,fixture
+gold_nlq_accuracy,,percent,not_run
+max_verified_rows,,count,not_run
