@@ -68,23 +68,29 @@ _FILTER = re.compile(
     r"""(?P<column>[\w][\w -]*?)\s*(?P<operator><=|>=|!=|=|<|>)\s*"""
     r"""(?P<value>"[^"\n]*"|'[^'\n]*'|[+-]?\d+(?:\.\d+)?)\??""")
 
+def normalize_column(name):
+    return re.sub(r'[\s_-]+', '_', name.strip().casefold())
+
 
 def question_plan(question, columns):
     """Parse one optional explicit predicate without accepting SQL fragments."""
-    if re.search(r'\b(?:filtered|excluding|except|versus|vs|during|only)\b', question, re.I):
-        raise ValueError('Unsupported qualifier or comparison')
     terms = re.split(r'\s+where\s+', question.strip(), maxsplit=1, flags=re.I)
-    if re.search(r'\bfor\s+(?!each\b)\w+', terms[0], re.I):
-        raise ValueError('Use an explicit where clause for filters')
+    if re.search(r'\b(?:filtered|excluding|except|versus|vs|during|only)\b', terms[0], re.I):
+        raise ValueError('Unsupported qualifier or comparison')
     plan = parse(terms[0], columns)
+    # "quartile for sales" names the measure. A trailing qualifier such as
+    # "for paid orders" is a filter and needs an explicit predicate.
+    qualifiers = re.findall(r'\bfor\s+(?!each\b)([^?]+)', terms[0], re.I)
+    if qualifiers and (len(qualifiers) != 1 or not plan.get('column_id') or
+                       normalize_column(qualifiers[0]) != normalize_column(plan['column_id'])):
+        raise ValueError('Use an explicit where clause for filters')
     if len(terms) == 1:
         return plan
     predicate = _FILTER.fullmatch(terms[1].strip())
     if predicate is None:
         raise ValueError('Expected a single filter on a named column')
     column, operator, value = predicate.groups()
-    normalize = lambda name: re.sub(r'[\s_-]+', '_', name.strip().casefold())
-    matches = [name for name in columns if normalize(column) == normalize(name)]
+    matches = [name for name in columns if normalize_column(column) == normalize_column(name)]
     if len(matches) != 1:
         raise ValueError('Unknown or ambiguous filter column')
     if value.startswith(('"', "'")):

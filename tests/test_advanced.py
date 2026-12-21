@@ -25,6 +25,7 @@ def test_read_only_sql(database):
     assert ask_sql(database,'How many rows?')['rows']==[(4,)]
     assert ask_sql(database,'Average sales by region')['rows']==[('a',2.0),('b',5.0)]
     assert ask_sql(database,'Missing sales')['rows']==[(1,)]
+    assert ask_sql(database,'Upper quartile for sales?')['rows']==[(4.0,)]
     for q in ['how many rows; drop table source_data','total sales by region where cost=1','SELECT * FROM read_csv("/etc/passwd")']:
         with pytest.raises(ValueError): ask_sql(database,q)
     with pytest.raises(ValueError): compile_plan({'intent':'drop','column_id':'sales'},['sales'])

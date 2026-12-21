@@ -79,3 +79,12 @@ The focused API suite passed five tests, including agreement checks and
 unavailable-model behavior. Model routing currently requires the same
 query meaning to be recognized by the rules planner. The 2.558-second
 historical workload used deterministic routing.
+
+### Parser regression checks
+
+The unchanged 36-question holdout kept 21 exact plans or correct refusals.
+All six unsupported cases were rejected and 15 supported cases returned
+the expected result. The distinct 15-case filter regression fixture passed
+all cases, including explicit predicates, empty results, invalid fields,
+compound filter refusals and the legacy “quartile for revenue” phrasing.
+Run it with `PYTHONPATH=. python benchmarks/eval_filters.py`.
