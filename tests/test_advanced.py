@@ -120,3 +120,40 @@ def test_local_route_requires_agreement_with_supported_question(database, monkey
         assert result.json()['planner'] == 'local_ollama'
         wrong = client.post('/query', json={'question': 'Missing sales', 'planner': 'local'})
         assert wrong.status_code == 422
+
+
+def test_cleaning_preview_is_reversible_and_counts_changed_cells(tmp_path):
+    from insightos.clean import preview_recipe
+    source = pd.DataFrame({'region':[' East ', 'East', None], 'sales':[10,20,30]})
+    summary, cleaned = preview_recipe(source, {'trim_strings':['region'], 'drop_columns':['sales']})
+    assert source.region.iloc[0] == ' East '
+    assert cleaned.region.tolist()[:2] == ['East','East']
+    assert summary['rules'] == [
+        {'rule':'drop_column','column':'sales','changed_cells':3},
+        {'rule':'trim_strings','column':'region','changed_cells':1}]
+    database = tmp_path/'preview.duckdb'
+    with duckdb.connect(str(database)) as db:
+        db.register('source', source)
+        db.execute('CREATE TABLE source_data AS SELECT * FROM source')
+    with TestClient(make_app(database)) as client:
+        result = client.post('/cleaning/preview', json={'trim_strings':['region']})
+        assert result.status_code == 200
+        assert result.json()['rules'][0]['changed_cells'] == 1
+        assert result.json()['applied'] is False
+        assert client.post('/cleaning/preview', json={'trim_strings':['wrong']}).status_code == 422
+        assert client.post('/cleaning/preview', json={'delete_rows':True}).status_code == 422
+    with duckdb.connect(str(database), read_only=True) as db:
+        assert db.execute('SELECT region FROM source_data LIMIT 1').fetchone()[0] == ' East '
+
+
+def test_cleaning_preview_labels_bounded_sample(tmp_path):
+    database = tmp_path/'large.duckdb'
+    with duckdb.connect(str(database)) as db:
+        db.execute("CREATE TABLE source_data AS SELECT ' x '::VARCHAR AS region FROM range(10001)")
+    with TestClient(make_app(database)) as client:
+        result = client.post('/cleaning/preview', json={'trim_strings':['region']})
+    assert result.status_code == 200
+    assert result.json()['rows'] == 10000
+    assert result.json()['total_rows'] == 10001
+    assert result.json()['sampled'] is True
+    assert result.json()['rules'][0]['changed_cells'] == 10000

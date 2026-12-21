@@ -96,3 +96,16 @@ warm-up, the median profiling time was 47.90 ms. The process peak was
 row and null counts. It is separate from CSV read, fingerprint, profile,
 persistence and query execution. Over-limit input now returns an explicit
 error instead of a partial count.
+
+### Read-only cleaning preview
+
+The new `/cleaning/preview` route reports per-rule changed-cell counts and
+schema changes for up to 10,000 rows of the provisioned DuckDB dataset. The
+response names the sampled status and never writes a cleaned table. A fixture
+test checked whitespace changes, dropping a column, refusal of unknown rules
+and columns, and unchanged source data. Five focused API and cleaning tests
+passed in the cloud. The full advanced suite was attempted but two unrelated
+workflow tests could not import optional Polars in this temporary environment;
+the earlier full 89-test result predates this change. Polars installation
+filled the 7.9 GB cloud disk, so its incomplete files were removed. No
+production persistence or user authentication is claimed for the preview.

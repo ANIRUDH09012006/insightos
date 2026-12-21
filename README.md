@@ -315,6 +315,8 @@ Use `workflow.select_model` for holdout classification or regression, `unsupervi
 
 The optional local evidence API exposes `POST /sessions`, `POST /sessions/{session_id}/query` (same question body), and `GET /sessions/{session_id}/report`. Sessions expire after 30 minutes and retain at most 10 successful queries; each session response returns at most 50 rows and marks truncation. Reports are JSON evidence (question, allowlisted SQL, selected columns and results), not AI-generated narratives. Sessions are process-local, single-dataset and intended only for loopback; they are not a user-authentication layer.
 
+`POST /cleaning/preview` accepts only `drop_columns` and `trim_strings` arrays of column names. It reads at most 10,000 rows from the provisioned dataset, reports changed-cell counts for each rule, schema before and after, total rows and whether counts came from a sample. It never writes to the dataset. A preview is not a committed cleaning step.
+
 ### React and Plotly browser workspace
 
 Build with Node.js 24, then run the local FastAPI service over the existing

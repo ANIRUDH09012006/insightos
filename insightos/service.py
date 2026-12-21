@@ -6,14 +6,20 @@ import os
 import duckdb
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from .advanced import ask_sql
 from .sessions import install_sessions
 from .local_llm import analytics_plan
+from .clean import preview_recipe
 
 class Query(BaseModel):
     question:str=Field(min_length=1,max_length=500)
     planner: Literal['rules', 'local'] = 'rules'
+
+class CleaningRecipe(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    drop_columns: list[str] = Field(default_factory=list, max_length=20)
+    trim_strings: list[str] = Field(default_factory=list, max_length=20)
 
 def make_app(path, local_model=None):
     path=Path(path).resolve()
@@ -34,6 +40,20 @@ def make_app(path, local_model=None):
             return ask(path,body.question,planner=body.planner)
         except (ValueError,duckdb.Error) as e:
             raise HTTPException(422,'Unsupported query or incompatible data') from e
+    @api.post('/cleaning/preview')
+    def cleaning_preview(recipe:CleaningRecipe):
+        if not path.is_file():
+            raise HTTPException(503,'No dataset provisioned')
+        try:
+            with duckdb.connect(str(path),read_only=True,config={'threads':1,'memory_limit':'512MB',
+                                'enable_external_access':False}) as db:
+                total=db.execute('SELECT COUNT(*) FROM source_data').fetchone()[0]
+                frame=db.execute('SELECT * FROM source_data LIMIT 10000').fetchdf()
+            summary,_=preview_recipe(frame,recipe.model_dump())
+            return {**summary,'total_rows':total,'sampled':total>len(frame),
+                    'applied':False}
+        except (ValueError,duckdb.Error) as e:
+            raise HTTPException(422,'Unknown cleaning rule or column') from e
     install_sessions(api,path,Query,ask)
     dist = Path(__file__).resolve().parents[1] / 'frontend' / 'dist'
     if (dist / 'index.html').is_file():
