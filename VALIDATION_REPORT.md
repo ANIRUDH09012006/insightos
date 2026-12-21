@@ -103,9 +103,10 @@ The new `/cleaning/preview` route reports per-rule changed-cell counts and
 schema changes for up to 10,000 rows of the provisioned DuckDB dataset. The
 response names the sampled status and never writes a cleaned table. A fixture
 test checked whitespace changes, dropping a column, refusal of unknown rules
-and columns, and unchanged source data. Five focused API and cleaning tests
-passed in the cloud. The full advanced suite was attempted but two unrelated
-workflow tests could not import optional Polars in this temporary environment;
-the earlier full 89-test result predates this change. Polars installation
-filled the 7.9 GB cloud disk, so its incomplete files were removed. No
-production persistence or user authentication is claimed for the preview.
+and columns, unchanged source data, and the 10,000-row sample boundary.
+Five focused API and cleaning tests passed locally. The
+[clean GitHub Actions run](https://github.com/ANIRUDH09012006/insightos/actions/runs/50926776158)
+installed the pinned advanced dependencies and passed all 93 tests. A local
+Polars install had filled the 7.9 GB cloud disk, so its incomplete files
+were removed. No production persistence or user authentication is claimed
+for the preview.
