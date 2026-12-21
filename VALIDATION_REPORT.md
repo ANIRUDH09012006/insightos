@@ -88,3 +88,11 @@ the expected result. The distinct 15-case filter regression fixture passed
 all cases, including explicit predicates, empty results, invalid fields,
 compound filter refusals and the legacy “quartile for revenue” phrasing.
 Run it with `PYTHONPATH=. python benchmarks/eval_filters.py`.
+
+A two-million-row Parquet profile used a single Polars thread and emitted
+all 2,000,000 rows and 181,819 null sales values. Across five runs after
+warm-up, the median profiling time was 47.90 ms. The process peak was
+336.63 MiB including fixture generation. This workload scans Parquet
+row and null counts. It is separate from CSV read, fingerprint, profile,
+persistence and query execution. Over-limit input now returns an explicit
+error instead of a partial count.

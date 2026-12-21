@@ -16,13 +16,18 @@ from .stats import describe_test
 
 def lazy_profile(path,max_rows=1_000_000):
     path=Path(path)
-    if path.stat().st_size>MAX_BYTES or not 1<=max_rows<=1_000_000:
+    if path.stat().st_size>MAX_BYTES or not 1<=max_rows<=5_000_000:
         raise ValueError('Input exceeds resource limits')
     scan={'.csv':pl.scan_csv,'.parquet':pl.scan_parquet,'.ndjson':pl.scan_ndjson}.get(path.suffix.lower())
     if scan is None: raise ValueError('Use CSV, Parquet or NDJSON')
-    f=(scan(path,null_values='') if path.suffix.lower()=='.csv' else scan(path)).limit(max_rows)
+    # Read one extra row to detect over-limit inputs without reporting a
+    # prefix count as the total dataset size.
+    f=(scan(path,null_values='') if path.suffix.lower()=='.csv' else scan(path)).limit(max_rows+1)
     missing=f.select(pl.len().alias('rows'),pl.all().null_count().name.suffix('_nulls')).collect(engine='streaming')
-    return missing.to_dicts()[0]
+    profile = missing.to_dicts()[0]
+    if profile['rows'] > max_rows:
+        raise ValueError(f'Input exceeds the {max_rows:,}-row profiling limit')
+    return profile
 
 def append_batch(db_path,file_path,table=None):
     p=Path(file_path)

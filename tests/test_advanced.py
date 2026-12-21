@@ -42,6 +42,8 @@ def test_batch_pipeline(tmp_path):
     file=tmp_path/'source.csv'
     pd.DataFrame({'sales':[1,None,3]}).to_csv(file,index=False)
     assert lazy_profile(file)=={'rows':3,'sales_nulls':1}
+    with pytest.raises(ValueError, match='row profiling limit'):
+        lazy_profile(file, max_rows=2)
     path=tmp_path/'warehouse.duckdb'
     assert append_batch(path,file)=={'appended':3,'duplicate_batch':False}
     assert append_batch(path,file)=={'appended':0,'duplicate_batch':True}
