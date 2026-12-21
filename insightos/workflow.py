@@ -12,7 +12,7 @@ from sklearn.inspection import permutation_importance
 from .advanced import load_frame
 from .ingest import MAX_BYTES
 from .ml import fit_algorithm,ALGORITHMS
-from .stats import run_test
+from .stats import describe_test
 
 def lazy_profile(path,max_rows=1_000_000):
     path=Path(path)
@@ -86,6 +86,8 @@ def statistical_insight(frame,left,right,relation='correlation'):
     methods={'correlation':'spearman','difference':'welch_t','association':'chi_square_independence'}
     method=methods[relation]
     args=(a,b) if relation!='association' else (__import__('pandas').crosstab(a,b),)
-    r=run_test(method,*args)
-    r.update(method=method,conclusion=f"{method} statistic={r['statistic']:.4g}, p={r['p_value']:.4g}; association is not evidence of causation.")
+    r=describe_test(method,*args)
+    if relation=='association':
+        r['excluded_rows']=len(frame)-r['sample_sizes']['observations']
+    r.update(method=method,conclusion=f"Observed {method} statistic of {r['statistic']:.4g} with p={r['p_value']:.4g} under the listed assumptions.")
     return r
