@@ -1,0 +1,8 @@
+{
+  "name": "insightos-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "vite build", "dev": "vite"},
+  "dependencies": {"plotly.js-basic-dist-min": "3.3.0", "react": "19.2.3", "react-dom": "19.2.3"},
+  "devDependencies": {"vite": "7.3.0"}
+}

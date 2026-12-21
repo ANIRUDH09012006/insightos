@@ -2,6 +2,7 @@
 from pathlib import Path
 import duckdb
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from .advanced import ask_sql
 from .sessions import install_sessions
@@ -24,6 +25,9 @@ def make_app(path):
         except (ValueError,duckdb.Error) as e:
             raise HTTPException(422,'Unsupported query or incompatible data') from e
     install_sessions(api,path,Query,ask_sql)
+    dist = Path(__file__).resolve().parents[1] / 'frontend' / 'dist'
+    if (dist / 'index.html').is_file():
+        api.mount('/', StaticFiles(directory=dist, html=True), name='frontend')
     return api
 
 def app():

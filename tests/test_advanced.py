@@ -77,3 +77,23 @@ def test_session_result_cap(tmp_path):
     sid=api.post('/sessions').json()['session_id']
     result=api.post(f'/sessions/{sid}/query',json={'question':'How many rows by region?'}).json()
     assert result['truncated'] and len(result['rows'])==50
+
+
+def test_explicit_filter_is_applied_before_grouping(tmp_path):
+    database = tmp_path/'orders.duckdb'
+    with duckdb.connect(str(database)) as con:
+        con.execute("""CREATE TABLE source_data AS SELECT * FROM (VALUES
+            ('East', 10, 'paid'), ('East', 90, 'unpaid'),
+            ('West', 20, 'paid'), ('East', 30, 'paid')
+            ) t(region, revenue, status)""")
+    with TestClient(make_app(database)) as client:
+        session = client.post('/sessions').json()['session_id']
+        endpoint = f'/sessions/{session}/query'
+        result = client.post(endpoint, json={'question': 'average revenue by region where status = "paid"'})
+        assert result.json()['rows'] == [['East', 20], ['West', 20]]
+        numeric = client.post(endpoint, json={'question': 'average revenue where revenue <= 20'})
+        assert numeric.json()['rows'] == [[15]]
+        for question in ['average revenue by region for paid orders',
+                         'average revenue where status = "paid" and revenue > 20',
+                         'average revenue where missing_column = 3']:
+            assert client.post(endpoint, json={'question': question}).status_code == 422

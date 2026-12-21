@@ -50,3 +50,21 @@ The compiler accepts named fields and predefined aggregations only. The API does
 Polars streamed row count and three null counts for **1,000,000 synthetic Parquet rows** in **40.37 ms**, excluding fixture generation. Peak RSS was **228.83 MiB** across the whole process, including DuckDB fixture generation. This is a bounded profile, not equivalent to the previous full CSV ingest-plus-persist benchmark. Final automated suite: **86 passed**. Reproduce with `PYTHONPATH=. POLARS_MAX_THREADS=1 python benchmarks/profile_streaming.py` and `PYTHONPATH=. python benchmarks/eval_sql.py`.
 
 The local session/report integration was then tested through FastAPI: isolated session histories; refused queries not recorded; 10-query history cap; 50-row result cap with truncation flag; unknown tokens rejected. **88 tests passed** after these additions. The pre-existing `/query` held-out run and timings remain pinned to the earlier commit, not rerun against the same holdout.
+
+## Cloud CV replay and browser session
+
+The original synthetic CSV workload reproduced 1,000,000 persisted rows,
+57,104,639 CSV bytes, 58,824 missing profit values and all eight independently
+checked region totals. The source digest matched the original. Startup,
+ingestion, profiling, persistence and two queries took 4.608 seconds on this
+host (Python 3.12.14, DuckDB 1.1.3). The original 2.558 seconds is historical.
+The benchmark exercised 32 operations on the loaded frame and counted
+10 registered model algorithms and 11 registered statistical tests.
+
+The React frontend was built with Vite and exercised in headless Chromium
+against the actual loopback FastAPI service. The synthetic paid-orders
+filter returned East 20 and West 20 in the table and rendered a Plotly chart.
+Downloading the session retained the bound predicate in the JSON report.
+The implicit paid-orders qualifier returned a rejection. All 89 Python
+tests passed with the advanced dependency set. Local model routing and
+LangChain were not verified in this replay.

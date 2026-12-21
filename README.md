@@ -314,3 +314,22 @@ Install the base dependencies, then install `requirements-advanced.txt` to selec
 Use `workflow.select_model` for holdout classification or regression, `unsupervised` for PCA/K-means/isolation forest summaries, and `statistical_insight` for explicitly selected exploratory hypotheses. Validation-selected winners are refit on the development partition and evaluated once on a held-out test partition. Permutation importance is descriptive of the test fixture, not causal or a substitute for SHAP.
 
 The optional local evidence API exposes `POST /sessions`, `POST /sessions/{session_id}/query` (same question body), and `GET /sessions/{session_id}/report`. Sessions expire after 30 minutes and retain at most 10 successful queries; each session response returns at most 50 rows and marks truncation. Reports are JSON evidence (question, allowlisted SQL, selected columns and results), not AI-generated narratives. Sessions are process-local, single-dataset and intended only for loopback; they are not a user-authentication layer.
+
+### React and Plotly browser workspace
+
+Build with Node.js 24, then run the local FastAPI service over the existing
+provisioned database with a `source_data` table.
+
+```bash
+npm --prefix frontend ci
+npm --prefix frontend run build
+python -m pip install uvicorn
+INSIGHTOS_DATABASE=/absolute/path/to/source.duckdb python -m uvicorn insightos.service:app --factory --host 127.0.0.1 --port 8034
+```
+
+Open http://127.0.0.1:8034. Ask a supported question and use **Download report**
+to save the latest session results. For a two-column grouped result the browser
+renders an interactive bar chart. A query can include one explicit predicate,
+such as `average revenue by region where status = "paid"`. Columns must
+identify a single field, and text values use quotes. Compound filters and
+unsupported qualifiers return an error.

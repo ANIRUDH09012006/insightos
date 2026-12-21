@@ -1,5 +1,6 @@
 from __future__ import annotations
 import json, re
+import math
 from pathlib import Path
 import duckdb
 import pandas as pd
@@ -63,22 +64,62 @@ def compile_plan(plan, columns):
     else: raise ValueError('Unknown operation')
     return f'SELECT {expr} AS value FROM source_data'
 
+_FILTER = re.compile(
+    r"""(?P<column>[\w][\w -]*?)\s*(?P<operator><=|>=|!=|=|<|>)\s*"""
+    r"""(?P<value>"[^"\n]*"|'[^'\n]*'|[+-]?\d+(?:\.\d+)?)\??""")
+
+
+def question_plan(question, columns):
+    """Parse one optional explicit predicate without accepting SQL fragments."""
+    if re.search(r'\b(?:filtered|excluding|except|versus|vs|during|only)\b', question, re.I):
+        raise ValueError('Unsupported qualifier or comparison')
+    terms = re.split(r'\s+where\s+', question.strip(), maxsplit=1, flags=re.I)
+    if re.search(r'\bfor\s+(?!each\b)\w+', terms[0], re.I):
+        raise ValueError('Use an explicit where clause for filters')
+    plan = parse(terms[0], columns)
+    if len(terms) == 1:
+        return plan
+    predicate = _FILTER.fullmatch(terms[1].strip())
+    if predicate is None:
+        raise ValueError('Expected a single filter on a named column')
+    column, operator, value = predicate.groups()
+    normalize = lambda name: re.sub(r'[\s_-]+', '_', name.strip().casefold())
+    matches = [name for name in columns if normalize(column) == normalize(name)]
+    if len(matches) != 1:
+        raise ValueError('Unknown or ambiguous filter column')
+    if value.startswith(('"', "'")):
+        value = value[1:-1]
+    elif '.' in value:
+        value = float(value)
+        if not math.isfinite(value):
+            raise ValueError('Invalid numeric filter')
+    else:
+        value = int(value)
+        if not -(2**63) <= value < 2**63:
+            raise ValueError('Invalid integer filter')
+    return {**plan, 'filter': {'column': matches[0], 'operator': operator, 'value': value}}
+
+
 def ask_sql(path, question, *, max_results=None):
-    # No user SQL reaches DuckDB. External access/extensions are disabled too.
-    if re.search(r'\b(?:where|filtered|excluding|except|versus|vs)\b',question,re.I):
-        raise ValueError('Filtered or comparative query not supported')
+    # User data is bound as a value. External access and extensions are disabled.
     with duckdb.connect(str(path),read_only=True,config={'threads':1,'memory_limit':'512MB',
                         'enable_external_access':False,'autoinstall_known_extensions':False,
                         'autoload_known_extensions':False}) as db:
         columns=[x[0] for x in db.execute('DESCRIBE source_data').fetchall()]
-        plan=parse(question,columns)
-        sql=compile_plan(plan,columns)
+        plan=question_plan(question,columns)
+        sql=compile_plan({k:v for k,v in plan.items() if k != 'filter'},columns)
+        params=[]
+        if 'filter' in plan:
+            predicate=plan['filter']
+            column, operator = quote(predicate['column']), predicate['operator']
+            sql=f'WITH source_data AS (SELECT * FROM main.source_data WHERE {column} {operator} ?) {sql}'
+            params.append(predicate['value'])
         if max_results is not None:
             if type(max_results) is not int or not 1<=max_results<=10000:
                 raise ValueError('Invalid result limit')
-            result=db.execute(f'SELECT * FROM ({sql}) AS bounded LIMIT {max_results+1}')
+            result=db.execute(f'SELECT * FROM ({sql}) AS bounded LIMIT {max_results+1}',params)
         else:
-            result=db.execute(sql)
+            result=db.execute(sql,params)
         names=[c[0] for c in result.description]
         rows=result.fetchall()
         evidence={'plan':plan,'sql':sql,'columns':names,'rows':rows}
