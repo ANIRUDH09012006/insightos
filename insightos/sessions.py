@@ -34,7 +34,7 @@ def install_sessions(api, path, query_model, ask):
         if not path.is_file():
             raise HTTPException(503,'No dataset provisioned')
         try:
-            evidence=ask(path,body.question,max_results=50)
+            evidence=ask(path,body.question,max_results=50,planner=body.planner)
         except (ValueError,duckdb.Error) as e:
             raise HTTPException(422,'Unsupported query or incompatible data') from e
         with lock:

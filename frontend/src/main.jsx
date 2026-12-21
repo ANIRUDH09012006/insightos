@@ -38,6 +38,7 @@ function Chart({rows}) {
 
 function App() {
   const [question, setQuestion] = useState('');
+  const [planner, setPlanner] = useState('rules');
   const [session, setSession] = useState();
   const [result, setResult] = useState();
   const [error, setError] = useState('');
@@ -54,7 +55,7 @@ function App() {
       setSession(current);
       setResult(await request(`/sessions/${current}/query`, {
         method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({question: question.trim()}),
+        body: JSON.stringify({question: question.trim(), planner}),
       }));
     } catch (cause) {
       setError(cause.message);
@@ -87,6 +88,11 @@ function App() {
       <input id="question" autoComplete="off" value={question} maxLength={500}
         placeholder={'How many rows?'} onChange={event => setQuestion(event.target.value)} />
       <p className="help">For a filtered result, try average revenue by region where status = "paid".</p>
+      <label htmlFor="planner">Planner</label>
+      <select id="planner" value={planner} onChange={event => setPlanner(event.target.value)}>
+        <option value="rules">Rules</option>
+        <option value="local">Local Ollama</option>
+      </select>
       <div className="actions">
         <button disabled={busy || !question.trim()}>{busy ? 'Running…' : 'Run query'}</button>
         <button type="button" className="secondary" disabled={!session || busy} onClick={downloadReport}>Download report</button>
@@ -104,7 +110,9 @@ function App() {
       </table></div> : <p>No rows match.</p>}
       {result.columns.length === 2 && result.columns[0] === 'group_key' &&
         result.rows.some(([, value]) => typeof value === 'number') && <Chart rows={result.rows} />}
-      <details><summary>Interpreted query</summary><pre>{JSON.stringify(result.plan, null, 2)}</pre></details>
+      <details><summary>Interpreted query</summary><pre>{JSON.stringify({
+        planner: result.planner || 'rules', ...result.plan,
+      }, null, 2)}</pre></details>
     </section>}
   </main>;
 }

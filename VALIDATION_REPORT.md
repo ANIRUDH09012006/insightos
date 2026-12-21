@@ -68,3 +68,14 @@ Downloading the session retained the bound predicate in the JSON report.
 The implicit paid-orders qualifier returned a rejection. All 89 Python
 tests passed with the advanced dependency set. Local model routing and
 LangChain were not verified in this replay.
+
+### Local model route follow-up
+
+A separate Chromium check sent a row-count question through the React
+session UI, FastAPI, LangChain and local Ollama 0.40.25 running
+`qwen2.5:0.5b`. The approved plan counted four rows in DuckDB, displayed
+`local_ollama` in the interpreted query and exported the session result.
+The focused API suite passed five tests, including agreement checks and
+unavailable-model behavior. Model routing currently requires the same
+query meaning to be recognized by the rules planner. The 2.558-second
+historical workload used deterministic routing.

@@ -100,13 +100,24 @@ def question_plan(question, columns):
     return {**plan, 'filter': {'column': matches[0], 'operator': operator, 'value': value}}
 
 
-def ask_sql(path, question, *, max_results=None):
+def ask_sql(path, question, *, max_results=None, planner=None):
     # User data is bound as a value. External access and extensions are disabled.
     with duckdb.connect(str(path),read_only=True,config={'threads':1,'memory_limit':'512MB',
                         'enable_external_access':False,'autoinstall_known_extensions':False,
                         'autoload_known_extensions':False}) as db:
         columns=[x[0] for x in db.execute('DESCRIBE source_data').fetchall()]
         plan=question_plan(question,columns)
+        if planner is not None:
+            # Routing to the model is explicit. Require agreement with the
+            # supported grammar before using a generated plan for execution.
+            if 'filter' in plan:
+                raise ValueError('Use the rules planner for explicit filters')
+            candidate=planner(question,columns)
+            if {k:v for k,v in candidate.items() if v is not None} != {
+                k:v for k,v in plan.items() if v is not None
+            }:
+                raise ValueError('The local model did not agree with the interpreted query')
+            plan=candidate
         sql=compile_plan({k:v for k,v in plan.items() if k != 'filter'},columns)
         params=[]
         if 'filter' in plan:
@@ -123,6 +134,8 @@ def ask_sql(path, question, *, max_results=None):
         names=[c[0] for c in result.description]
         rows=result.fetchall()
         evidence={'plan':plan,'sql':sql,'columns':names,'rows':rows}
+        if planner is not None:
+            evidence['planner']='local_ollama'
         if max_results is not None:
             evidence.update(rows=rows[:max_results],truncated=len(rows)>max_results)
         return evidence

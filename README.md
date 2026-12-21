@@ -333,3 +333,12 @@ renders an interactive bar chart. A query can include one explicit predicate,
 such as `average revenue by region where status = "paid"`. Columns must
 identify a single field, and text values use quotes. Compound filters and
 unsupported qualifiers return an error.
+
+#### Optional local model planner
+
+Install `requirements-local-planner.txt`, start local Ollama, and set
+`INSIGHTOS_OLLAMA_MODEL=qwen2.5:0.5b` when launching the server. Select
+**Local Ollama** in the browser. LangChain formats the schema and question
+for Ollama's structured response. InsightOS verifies the plan against its
+supported grammar before compiling the read-only query. A disagreement or
+unavailable model yields an error. Use **Rules** for explicit filters.

@@ -97,3 +97,23 @@ def test_explicit_filter_is_applied_before_grouping(tmp_path):
                          'average revenue where status = "paid" and revenue > 20',
                          'average revenue where missing_column = 3']:
             assert client.post(endpoint, json={'question': question}).status_code == 422
+
+
+def test_local_route_requires_agreement_with_supported_question(database, monkeypatch):
+    import insightos.service as service
+
+    with TestClient(make_app(database)) as client:
+        assert client.post('/query', json={'question': 'How many rows?', 'planner': 'local'}).status_code == 503
+
+    def agree(question, columns, model):
+        assert 'sales' in columns and model == 'fixture'
+        return {'intent': 'count', 'column_id': None, 'group_id': None}
+
+    monkeypatch.setattr(service, 'analytics_plan', agree)
+    with TestClient(make_app(database, local_model='fixture')) as client:
+        sid = client.post('/sessions').json()['session_id']
+        result = client.post(f'/sessions/{sid}/query', json={'question': 'How many rows?', 'planner': 'local'})
+        assert result.json()['rows'] == [[4]]
+        assert result.json()['planner'] == 'local_ollama'
+        wrong = client.post('/query', json={'question': 'Missing sales', 'planner': 'local'})
+        assert wrong.status_code == 422
