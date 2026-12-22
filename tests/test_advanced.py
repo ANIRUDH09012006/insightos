@@ -17,7 +17,11 @@ def test_formats(tmp_path,suffix):
     p=tmp_path/f'input.{suffix}'; df=pd.DataFrame({'sales':[1,3,5,7]})
     if suffix=='parquet':
         with duckdb.connect() as c:
-            c.register('frame',df); c.execute('COPY frame TO ? (FORMAT PARQUET)',[str(p)])
+                c.register('frame',df)
+                # DuckDB 1.1.3 does not allow parameters in COPY's target
+                # clause; escape the temporary test path as a SQL literal.
+                target = str(p).replace("'", "''")
+                c.execute(f"COPY frame TO '{target}' (FORMAT PARQUET)")
     else: df.to_json(p,orient='records',lines=suffix=='jsonl')
     assert load_frame(p,maximum=2).sales.tolist()==[1,3]
 
