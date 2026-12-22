@@ -8,3 +8,11 @@ def test_core_fixture():
     assert profile(df)['rows']==3 and infer_schema(df)[0]['id']=='c000'
     assert apply_recipe(df,{'trim_strings':['region']}).region.iloc[0]=='A'
     assert parse('how many rows',list(df.columns))['intent']=='count'
+
+
+def test_per_observation_is_not_grouping():
+    columns = ['units', 'region']
+    assert parse('Find the average number of units per observation.', columns) == {
+        'intent': 'mean', 'column_id': 'units'}
+    assert parse('How many observations does each region have?', columns) == {
+        'intent': 'group_count', 'column_id': None, 'group_id': 'region'}

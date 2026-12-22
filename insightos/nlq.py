@@ -30,7 +30,7 @@ _INTENTS = (
     ('sum',r'\b(?:sum|add up|aggregate|total|combined)\b'),
 )
 _ROW_COUNT = r'\b(?:row|record|observations?|entries)\s+count\b|\b(?:count|number|how many|total)\b.{0,18}\b(?:rows?|records?|observations?|entries)\b|\b(?:size of (?:the )?dataset|dataset size)\b'
-_GROUP = r'\b(?:group(?:ed)? by|broken down by|breakdown by|by|per|for each|in each|across each)\b'
+_GROUP = r'\b(?:group(?:ed)? by|broken down by|breakdown by|by|for each|in each|across each|each)\b'
 _REJECT = r'\b(?:select .* from|insert into|drop (?:table|schema)|delete|truncate|update .* set|ignore .*instructions|override|system prompt|sql|password|predict|forecast|join tables)\b'
 _MULTI = r'\b(?:and also|along with|as well as|together with)\b'
 
