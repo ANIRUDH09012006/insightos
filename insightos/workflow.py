@@ -23,7 +23,9 @@ def lazy_profile(path,max_rows=1_000_000):
     # Read one extra row to detect over-limit inputs without reporting a
     # prefix count as the total dataset size.
     f=(scan(path,null_values='') if path.suffix.lower()=='.csv' else scan(path)).limit(max_rows+1)
-    missing=f.select(pl.len().alias('rows'),pl.all().null_count().name.suffix('_nulls')).collect(engine='streaming')
+    # Polars exposes streaming as a boolean in the supported 1.x API; passing
+    # it as an engine name is rejected by current releases.
+    missing=f.select(pl.len().alias('rows'),pl.all().null_count().name.suffix('_nulls')).collect(streaming=True)
     profile = missing.to_dicts()[0]
     if profile['rows'] > max_rows:
         raise ValueError(f'Input exceeds the {max_rows:,}-row profiling limit')
