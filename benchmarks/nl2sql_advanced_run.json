@@ -1,15 +1,15 @@
 {
-  "fixture_sha256": "ad8bd369badc3563df7df9c3ddc06bc8187bc596f84c9a86ebe8ccbf8c8fc646",
-  "parser_sha256": "dd3850703e2e48925c3da9703f01e6b154b8e23136a7f567b0bbfe03db08940c",
+  "fixture_sha256": "d0cc9a7e049065e38277a4963539815dab0ec720d8447fb3cdd0605950222fbd",
+  "parser_sha256": "9ee63842d9aa5891b24adcb42c957971c201e303f797a59526f16657a6627343",
   "questions": 36,
-  "exact_plans_or_correct_refusals": 21,
+  "exact_plans_or_correct_refusals": 24,
   "supported_cases": 30,
   "unsupported_cases": 6,
   "correct_refusals": 6,
-  "supported_correct_results": 15,
+  "supported_correct_results": 18,
   "fixture_rows": 5000,
-  "in_process_api_latency_ms_median": 22.57514950000683,
-  "in_process_api_latency_ms_p95": 26.230225749994673,
+  "in_process_api_latency_ms_median": 11.601500038523227,
+  "in_process_api_latency_ms_p95": 14.144500048132613,
   "details": [
     {
       "question": "How many observations did this table end up with?",
@@ -46,9 +46,9 @@
         "intent": "mean",
         "column_id": "units"
       },
-      "http_status": 422,
-      "exact_plan": false,
-      "result_parity": null
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
     },
     {
       "question": "What is the arithmetic mean of the cost entries?",
@@ -245,9 +245,9 @@
         "intent": "group_count",
         "group_id": "region"
       },
-      "http_status": 422,
-      "exact_plan": false,
-      "result_parity": null
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
     },
     {
       "question": "Add up sales separately for every month.",
@@ -267,9 +267,9 @@
         "column_id": "profit",
         "group_id": "category"
       },
-      "http_status": 422,
-      "exact_plan": false,
-      "result_parity": null
+      "http_status": 200,
+      "exact_plan": true,
+      "result_parity": true
     },
     {
       "question": "Calculate the median units separately by region.",
