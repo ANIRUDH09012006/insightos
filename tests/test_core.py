@@ -16,3 +16,11 @@ def test_per_observation_is_not_grouping():
         'intent': 'mean', 'column_id': 'units'}
     assert parse('How many observations does each region have?', columns) == {
         'intent': 'group_count', 'column_id': None, 'group_id': 'region'}
+
+
+def test_conservative_schema_synonyms_resolve_to_actual_columns():
+    columns = ['sales', 'cost', 'region']
+    assert parse('What is the average revenue?', columns) == {
+        'intent': 'mean', 'column_id': 'sales'}
+    assert parse('How many records are in each territory?', columns) == {
+        'intent': 'group_count', 'column_id': None, 'group_id': 'region'}

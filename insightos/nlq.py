@@ -33,11 +33,29 @@ _ROW_COUNT = r'\b(?:row|record|observations?|entries)\s+count\b|\b(?:count|numbe
 _GROUP = r'\b(?:group(?:ed)? by|broken down by|breakdown by|by|for each|in each|across each|each)\b'
 _REJECT = r'\b(?:select .* from|insert into|drop (?:table|schema)|delete|truncate|update .* set|ignore .*instructions|override|system prompt|sql|password|predict|forecast|join tables)\b'
 _MULTI = r'\b(?:and also|along with|as well as|together with)\b'
+_SYNONYMS = {
+    'sales': {'sales', 'revenue', 'turnover'},
+    'cost': {'cost', 'expense', 'expenses', 'spend'},
+    'units': {'units', 'quantity', 'quantities', 'volume'},
+    'region': {'region', 'territory', 'area'},
+}
+
+
+def _column_terms(column: str) -> set[str]:
+    """Return the exact column spelling plus conservative schema synonyms."""
+    normalized = re.sub(r'[\s_-]+', ' ', column.casefold()).strip()
+    for terms in _SYNONYMS.values():
+        if normalized in terms:
+            return terms
+    return {normalized}
 
 def _match_names(question, columns):
     matches=[]
     for c in columns:
-        pattern=r'(?<!\w)'+r'[\s_-]+'.join(re.escape(part) for part in re.split(r'[\s_-]+',c.casefold()) if part)+r'(?!\w)'
+        terms = []
+        for term in _column_terms(c):
+            terms.append(r'[\s_-]+'.join(re.escape(part) for part in term.split() if part))
+        pattern = r'(?<!\w)(?:' + '|'.join(terms) + r')(?!\w)'
         if c.strip() and re.search(pattern,question):
             matches.append(c)
     return matches
